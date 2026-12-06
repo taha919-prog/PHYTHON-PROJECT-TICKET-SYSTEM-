@@ -2,55 +2,45 @@
 
 A menu-driven Python program for a small ticket office (cinema, concert hall,
 sports club). Users log in with a password and get a menu that depends on
-their role: **admins** manage events, users and reports, **normal users**
+their role: admins manage events, users and reports,normal users
 book and cancel their own tickets. All data is stored in JSON files, so no
 database or external packages are needed.
 
-Built as a programming-fundamentals project: classes and objects, control
+Built as a project wth classes and objects, control
 structures, file I/O, exception handling, multiple modules and PEP 8 style.
 
-## Requirements
+Requirements
 
 - Python 3.8 or newer
 - No external libraries
 
-## Installation
+Running the program
 
 ```bash
-git clone https://github.com/<your-username>/ticket-booking-system.git
-cd ticket-booking-system
+python main.py    on some systems: python3 main.py
 ```
 
-(Or download the repository as a ZIP file and unzip it.)
-
-## Running the program
-
-```bash
-python main.py        # on some systems: python3 main.py
-```
-
-## Running the tests
+ Running the tests
 
 ```bash
 python -m unittest -v
 ```
 
-## Demo accounts (sample data)
+Demo accounts
 
 | Username | Password | Role |
-|---|---|---|
 | `admin` | `admin123` | admin |
 | `anna` | `user123` | normal user |
 | `omar` | `user123` | normal user |
 
 These are for demonstration only. Change the passwords from the menu
-(*Change password*) or delete `data/users.json`: on the next start a new
-`admin` account (password `admin123`) is created automatically.
+Change password or delete `data/users.json`: on the next start a new
+`admin` account password `admin123` is created automatically.
 
 ## Roles and permissions
 
 | Action | Visitor | Normal user | Admin |
-|---|:---:|:---:|:---:|
+-----------------------------------------
 | Register a normal account | yes | - | - |
 | View events | - | yes | yes |
 | Book tickets | - | yes | - |
@@ -68,8 +58,8 @@ the menu, so a normal user cannot reach admin functions.
 
 Start screen and login:
 
-```text
-=== TICKET BOOKING SYSTEM ===
+text
+TICKET BOOKING SYSTEM
 1. Log in
 2. Register as new user
 0. Exit
@@ -78,34 +68,33 @@ Username: anna
 Password:
 
 Welcome, anna!
-```
 
 Normal user menu:
 
-```text
-=== TICKET BOOKING SYSTEM [USER: anna] ===
+text
+TICKET BOOKING SYSTEM [USER: anna]
 1. View events
 2. Book tickets
 3. My bookings
 4. Cancel my booking
 5. Change password
 0. Log out
-```
+
 
 Booking two tickets for event 1:
 
-```text
+text
 Choose: 2
 Event ID to book: 1
 Number of tickets: 2
 
 Booked! Booking ID: 3 | Total: 60.00
-```
+
 
 Admin menu:
 
-```text
-=== TICKET BOOKING SYSTEM [ADMIN: admin] ===
+text
+TICKET BOOKING SYSTEM [ADMIN: admin]
 1. View events
 2. Add event
 3. View all bookings
@@ -115,18 +104,18 @@ Admin menu:
 7. List users
 8. Change password
 0. Log out
-```
+
 
 Invalid actions are refused with a clear message instead of crashing, for
 example a normal user trying to cancel someone else's booking:
 
-```text
+text
 Error: You can only cancel your own bookings.
-```
 
-## Key features
 
-- Login with salted password hashes (PBKDF2), never plain text
+ Key features
+ 
+- Login with password hashes (PBKDF2), never plain text
 - Two roles (admin, normal user) with different menus and permissions
 - Add events with date, price and capacity (input is validated)
 - Book tickets with automatic price calculation and seat checks
@@ -137,14 +126,15 @@ Error: You can only cancel your own bookings.
   silently overwritten
 - 21 unit tests for the booking rules, permissions and login
 
-## Files
+ Files
 
-| File | Purpose |
-|---|---|
+| File | Purpose 
+
+
 | `main.py` | `ConsoleUI` class: login screen and role-based menus |
 | `auth.py` | `AuthService` class: register, login, change password |
 | `booking_service.py` | `BookingService` class: booking rules, permissions, report |
-| `models.py` | `Event`, `Booking`, `User` classes and the exceptions |
+| `models.py` | `Event`, `Booking`, `User` clclasses and the exceptions |
 | `storage.py` | `JsonStorage` class: the only code that reads/writes files |
 | `test_booking.py` | Tests for booking rules and permissions |
 | `test_auth.py` | Tests for accounts, login and passwords |
@@ -154,15 +144,13 @@ Error: You can only cancel your own bookings.
 
 How the parts depend on each other:
 
-```text
+text
 main.py -> booking_service.py -> storage.py -> data/*.json
-   |                |
    +--> auth.py ----+
-            |
-       models.py (used by all)
-```
+models.py (used by all)
 
-## Data format
+
+Data format
 
 Each event in `data/events.json`:
 
@@ -175,14 +163,7 @@ Each event in `data/events.json`:
 In `data/bookings.json`, `customer_name` holds the username of the booking
 owner. Do not edit `data/users.json` by hand: create accounts from the menu.
 
-## Resetting the data
+Resetting the data
 
 Set `data/bookings.json` to `[]` and set `booked_seats` to `0` for every
 event in `data/events.json`.
-
-## Possible improvements
-
-- Lock an account after repeated failed logins
-- Seat numbers instead of quantity only
-- SQLite instead of JSON
-- Graphical or web interface
