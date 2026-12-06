@@ -30,8 +30,7 @@ Demo accounts
 
 | Username | Password | Role |
 | `admin` | `admin123` | admin |
-| `anna` | `user123` | normal user |
-| `omar` | `user123` | normal user |
+| `joh` | `123456` | normal user |
 
 These are for demonstration only. Change the passwords from the menu
 Change password or delete `data/users.json`: on the next start a new
@@ -54,7 +53,7 @@ Change password or delete `data/users.json`: on the next start a new
 Permissions are enforced in `booking_service.py` and `auth.py`, not only in
 the menu, so a normal user cannot reach admin functions.
 
-## Example usage
+ Example usage
 
 Start screen and login:
 
@@ -64,15 +63,15 @@ TICKET BOOKING SYSTEM
 2. Register as new user
 0. Exit
 Choose: 1
-Username: anna
+Username: joh
 Password:
 
-Welcome, anna!
+Welcome, joh!
 
 Normal user menu:
 
-text
-TICKET BOOKING SYSTEM [USER: anna]
+
+TICKET BOOKING SYSTEM [USER: joh]
 1. View events
 2. Book tickets
 3. My bookings
@@ -83,7 +82,6 @@ TICKET BOOKING SYSTEM [USER: anna]
 
 Booking two tickets for event 1:
 
-text
 Choose: 2
 Event ID to book: 1
 Number of tickets: 2
@@ -93,7 +91,6 @@ Booked! Booking ID: 3 | Total: 60.00
 
 Admin menu:
 
-text
 TICKET BOOKING SYSTEM [ADMIN: admin]
 1. View events
 2. Add event
@@ -109,7 +106,7 @@ TICKET BOOKING SYSTEM [ADMIN: admin]
 Invalid actions are refused with a clear message instead of crashing, for
 example a normal user trying to cancel someone else's booking:
 
-text
+
 Error: You can only cancel your own bookings.
 
 
@@ -155,8 +152,8 @@ Data format
 Each event in `data/events.json`:
 
 ```json
-{"event_id": 5, "name": "Comedy Night", "date": "2026-12-30 20:00",
- "price": 18.0, "total_seats": 120, "booked_seats": 0}
+{"event_id": 1, "name": "ASSIGNMENT DAY 18-12-2026", "date": "2026-12-18 06:00",
+ "price": 10.0, "total_seats": 3, "booked_seats": 0}
 ```
 
 `event_id` must be unique and `date` must use `YYYY-MM-DD HH:MM`.
