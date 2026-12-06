@@ -1,0 +1,10 @@
+[
+  {
+    "booking_id": 1,
+    "event_id": 1,
+    "customer_name": "joh",
+    "quantity": 3,
+    "total_price": 30.0,
+    "status": "CONFIRMED"
+  }
+]

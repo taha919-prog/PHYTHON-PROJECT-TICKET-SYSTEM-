@@ -1,0 +1,10 @@
+[
+  {
+    "event_id": 1,
+    "name": "ASSIGNMENT DAY 18-12-2026",
+    "date": "2026-12-18 06:00",
+    "price": 10.0,
+    "total_seats": 3,
+    "booked_seats": 3
+  }
+]
