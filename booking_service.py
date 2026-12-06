@@ -1,4 +1,4 @@
-"""Business rules of the Ticket Booking System.
+"""
 
 BookingService contains every rule (seat checks, ownership, permissions,
 reports) but never prints or asks for input; that is main.py's job.

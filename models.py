@@ -1,4 +1,4 @@
-"""Data models for the Ticket Booking System.
+"""
 
 Defines the Event, Booking and User classes plus the exceptions that
 are raised when data, a booking rule or a permission check fails.

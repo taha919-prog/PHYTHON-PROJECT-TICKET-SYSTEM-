@@ -1,4 +1,4 @@
-"""Entry point of the Ticket Booking System.
+"""
 
 ConsoleUI shows the login screen and a menu that depends on the role of
 the logged-in user (admin or normal user). Run with:

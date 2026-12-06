@@ -1,4 +1,4 @@
-"""User accounts and login for the Ticket Booking System.
+"""
 
 AuthService creates accounts, checks passwords and changes them. Passwords
 are never stored in plain text (see User.hash_password in models.py).
