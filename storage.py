@@ -1,7 +1,6 @@
-"""File storage for the Ticket Booking System.
+"""
 
-JsonStorage is the only class that touches the disk. Corrupted files
-raise StorageError instead of being silently replaced by empty data.
+
 """
 
 import json

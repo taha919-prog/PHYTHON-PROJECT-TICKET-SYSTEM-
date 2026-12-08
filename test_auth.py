@@ -1,4 +1,4 @@
-"""Unit tests for accounts, login and passwords.
+""".
 
 Run with:  python -m unittest -v
 """
