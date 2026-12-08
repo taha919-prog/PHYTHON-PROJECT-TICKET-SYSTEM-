@@ -5,6 +5,22 @@
     "customer_name": "joh",
     "quantity": 3,
     "total_price": 30.0,
+    "status": "CANCELLED"
+  },
+  {
+    "booking_id": 2,
+    "event_id": 1,
+    "customer_name": "joh",
+    "quantity": 2,
+    "total_price": 20.0,
+    "status": "CONFIRMED"
+  },
+  {
+    "booking_id": 3,
+    "event_id": 1,
+    "customer_name": "joh",
+    "quantity": 1,
+    "total_price": 10.0,
     "status": "CONFIRMED"
   }
 ]
